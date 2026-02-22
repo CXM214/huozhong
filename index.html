@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全屋智能家居安装服务</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        .header {
+            background: #2d8cf0;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            padding: 8px 14px;
+            background: white;
+            border-radius: 30px;
+            font-size: 13px;
+            text-decoration: none;
+            color: #2d8cf0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .box h2 {
+            font-size: 18px;
+            color: #2d8cf0;
+            margin-bottom: 15px;
+            border-left: 4px solid #2d8cf0;
+            padding-left: 10px;
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .product-item {
+            width: 48%;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        .product-item img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #eee;
+        }
+        .product-item h3 {
+            font-size: 14px;
+            margin-top: 8px;
+            color: #333;
+        }
+        /* 案例分类标题 */
+        .case-title {
+            font-size: 16px;
+            color: #2d8cf0;
+            margin: 15px 0 10px 0;
+            font-weight: bold;
+        }
+        /* 视频案例样式 */
+        .case-video {
+            margin-bottom: 15px;
+        }
+        .case-video video {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            background: #eee;
+        }
+        .case-video p {
+            font-size: 14px;
+            margin-top: 8px;
+            color: #666;
+        }
+        /* 图片案例轮播样式（核心修改） */
+        .case-carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        /* 轮播项：保持半页布局，每屏显示2个 */
+        .carousel-item {
+            flex: 0 0 48%;
+            margin-right: 2%;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #eee;
+        }
+        .carousel-item p {
+            font-size: 13px;
+            margin-top: 5px;
+            color: #666;
+            line-height: 1.4;
+        }
+        /* 轮播控制按钮 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .prev-btn {
+            left: 5px;
+        }
+        .next-btn {
+            right: 5px;
+        }
+        .contact {
+            text-align: center;
+            font-size: 15px;
+            line-height: 2;
+        }
+        .contact strong {
+            color: #2d8cf0;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 头部 -->
+    <div class="header">
+        <h1>全屋智能家居安装服务</h1>
+        <p>专业安装·智能开关·智能锁·窗帘·小度全屋智能</p>
+    </div>
+
+    <!-- 导航 -->
+    <div class="nav">
+        <a href="#home">首页</a>
+        <a href="#product">产品展示</a>
+        <a href="#case">安装案例</a>
+        <a href="#contact">联系我们</a>
+    </div>
+
+    <!-- 首页介绍 -->
+    <div class="box" id="home">
+        <h2>关于我们</h2>
+        <p style="font-size:15px; line-height:1.8;">
+            我们专注全屋智能家居上门安装，提供设计、安装、调试一站式服务。
+            主营：智能开关、智能门锁、智能窗帘、小度智能音箱、全屋智能联动方案。
+            专业师傅上门安装，售后有保障，让家更安全、更方便、更智能。
+        </p>
+    </div>
+
+    <!-- 产品展示 -->
+    <div class="box" id="product">
+        <h2>产品展示</h2>
+        <div class="product-list">
+            <div class="product-item">
+                <img src="产品图片1.jpg" alt="智能开关">
+                <h3>智能开关</h3>
+            </div>
+            <div class="product-item">
+                <img src="产品图片2.jpg" alt="智能门锁">
+                <h3>智能门锁</h3>
+            </div>
+            <div class="product-item">
+                <img src="产品图片3.jpg" alt="智能窗帘">
+                <h3>智能窗帘</h3>
+            </div>
+            <div class="product-item">
+                <img src="产品图片4.jpg" alt="小度智能音箱">
+                <h3>小度智能音箱</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- 安装案例（视频+轮播图） -->
+    <div class="box" id="case">
+        <h2>安装成功案例</h2>
+        
+        <!-- 视频案例模块 -->
+        <div class="case-title">▶ 视频案例</div>
+        <div class="case-video">
+            <video controls poster="视频封面1.jpg">
+                <source src="安装案例1.mp4" type="video/mp4">
+                您的浏览器不支持视频播放
+            </video>
+            <p>视频案例1：全屋智能安装全过程演示</p>
+        </div>
+        <div class="case-video">
+            <video controls poster="视频封面2.jpg">
+                <source src="安装案例2.mp4" type="video/mp4">
+                您的浏览器不支持视频播放
+            </video>
+            <p>视频案例2：智能窗帘语音控制演示</p>
+        </div>
+
+        <!-- 图片案例轮播模块（核心修改） -->
+        <div class="case-title">📷 图片案例（轮播展示）</div>
+        <div class="case-carousel">
+            <!-- 左切换按钮 -->
+            <button class="carousel-btn prev-btn">&lt;</button>
+            <!-- 轮播内容容器 -->
+            <div class="carousel-wrapper">
+                <div class="carousel-item">
+                    <img src="案例图片1.jpg" alt="案例1">
+                    <p>三室一厅全屋智能安装</p>
+                </div>
+                <div class="carousel-item">
+                    <img src="案例图片2.jpg" alt="案例2">
+                    <p>老旧房智能开关改造</p>
+                </div>
+                <div class="carousel-item">
+                    <img src="案例图片3.jpg" alt="案例3">
+                    <p>新房智能门锁安装</p>
+                </div>
+                <div class="carousel-item">
+                    <img src="案例图片4.jpg" alt="案例4">
+                    <p>小度全屋联动调试</p>
+                </div>
+                <div class="carousel-item">
+                    <img src="案例图片5.jpg" alt="案例5">
+                    <p>智能窗帘安装效果</p>
+                </div>
+                <div class="carousel-item">
+                    <img src="案例图片6.jpg" alt="案例6">
+                    <p>客户验收满意实拍</p>
+                </div>
+            </div>
+            <!-- 右切换按钮 -->
+            <button class="carousel-btn next-btn">&gt;</button>
+        </div>
+    </div>
+
+    <!-- 联系我们 -->
+    <div class="box" id="contact">
+        <h2>联系我们</h2>
+        <div class="contact">
+            安装电话：<strong>138 0000 0000</strong><br>
+            微信咨询：<strong>138 0000 0000</strong><br>
+            服务范围：本地上门安装 | 全屋智能设计 | 售后维护
+        </div>
+    </div>
+
+    <div class="footer">
+        全屋智能家居安装 © 版权所有
+    </div>
+</div>
+
+<!-- 轮播功能JS -->
+<script>
+    // 获取轮播相关元素
+    const carouselWrapper = document.querySelector('.carousel-wrapper');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    
+    // 每屏显示2个，计算每次滚动距离
+    const itemWidth = carouselItems[0].offsetWidth + 8; // 加间距
+    let currentIndex = 0;
+    const maxIndex = carouselItems.length - 2; // 最后一屏显示2个
+    
+    // 左切换
+    prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            carouselWrapper.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+        }
+    });
+    
+    // 右切换
+    nextBtn.addEventListener('click', () => {
+        if (currentIndex < maxIndex) {
+            currentIndex++;
+            carouselWrapper.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+        }
+    });
+    
+    // 适配窗口大小变化
+    window.addEventListener('resize', () => {
+        const newItemWidth = carouselItems[0].offsetWidth + 8;
+        carouselWrapper.style.transform = `translateX(-${currentIndex * newItemWidth}px)`;
+    });
+</script>
+
+</body>
+</html>
